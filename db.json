@@ -1,0 +1,352 @@
+[
+  {
+    "id": "GQ001",
+    "name": "Móc khóa kỷ niệm mẫu 1",
+    "category": "personalized",
+    "categoryLabel": "Quà cá nhân hóa",
+    "image": "https://i.pinimg.com/736x/57/bb/2b/57bb2b70b391e8f4d88e6f541a5872e3.jpg",
+    "price": 49000,
+    "description": "Món quà nhỏ gọn, lưu giữ dấu ấn riêng bên bạn.",
+    "badge": "Được chọn lọc"
+  },
+  {
+    "id": "GQ002",
+    "name": "Móc khóa kỷ niệm mẫu 2",
+    "category": "personalized",
+    "categoryLabel": "Quà cá nhân hóa",
+    "image": "https://down-vn.img.susercontent.com/file/vn-11134201-81ztc-mt5oo00gp72fbd.webp",
+    "price": 59000,
+    "description": "Món quà nhỏ gọn, lưu giữ dấu ấn riêng bên bạn.",
+    "badge": "Ý nghĩa"
+  },
+  {
+    "id": "GQ003",
+    "name": "Móc khóa kỷ niệm mẫu 3",
+    "category": "personalized",
+    "categoryLabel": "Quà cá nhân hóa",
+    "image": "https://i.pinimg.com/736x/32/ac/b6/32acb61837ff9e350d5b490beb36518f.jpg",
+    "price": 69000,
+    "description": "Món quà nhỏ gọn, lưu giữ dấu ấn riêng bên bạn.",
+    "badge": "Tinh tế"
+  },
+  {
+    "id": "GQ004",
+    "name": "Ly sứ lưu niệm mẫu 1",
+    "category": "souvenir",
+    "categoryLabel": "Đồ lưu niệm",
+    "image": "https://i.pinimg.com/736x/9e/e3/4d/9ee34d566fa4812352e6018aad4dd3d9.jpg",
+    "price": 89000,
+    "description": "Chiếc ly thân thuộc cho những khoảnh khắc thường ngày.",
+    "badge": "Được chọn lọc"
+  },
+  {
+    "id": "GQ005",
+    "name": "Ly sứ lưu niệm mẫu 2",
+    "category": "souvenir",
+    "categoryLabel": "Đồ lưu niệm",
+    "image": "https://i.pinimg.com/736x/20/ce/88/20ce88023a5e4398afda46b30399f5e2.jpg",
+    "price": 99000,
+    "description": "Chiếc ly thân thuộc cho những khoảnh khắc thường ngày.",
+    "badge": "Ý nghĩa"
+  },
+  {
+    "id": "GQ006",
+    "name": "Ly sứ lưu niệm mẫu 3",
+    "category": "souvenir",
+    "categoryLabel": "Đồ lưu niệm",
+    "image": "https://i.pinimg.com/736x/cd/fa/f5/cdfaf5405d72599ffa040cffa7c4f7c0.jpg",
+    "price": 109000,
+    "description": "Chiếc ly thân thuộc cho những khoảnh khắc thường ngày.",
+    "badge": "Tinh tế"
+  },
+  {
+    "id": "GQ007",
+    "name": "Khung ảnh lưu niệm mẫu 1",
+    "category": "memory",
+    "categoryLabel": "Quà kỷ niệm",
+    "image": "https://i.pinimg.com/1200x/25/5d/1c/255d1cc81befdc6a8273d505292fa4ff.jpg",
+    "price": 129000,
+    "description": "Lưu giữ những khoảnh khắc đẹp bên người thân và bạn bè.",
+    "badge": "Được chọn lọc"
+  },
+  {
+    "id": "GQ008",
+    "name": "Khung ảnh lưu niệm mẫu 2",
+    "category": "memory",
+    "categoryLabel": "Quà kỷ niệm",
+    "image": "https://i.pinimg.com/736x/6b/71/2c/6b712c637df74eaf8e7f84d9e70d9386.jpg",
+    "price": 139000,
+    "description": "Lưu giữ những khoảnh khắc đẹp bên người thân và bạn bè.",
+    "badge": "Ý nghĩa"
+  },
+  {
+    "id": "GQ009",
+    "name": "Khung ảnh lưu niệm mẫu 3",
+    "category": "memory",
+    "categoryLabel": "Quà kỷ niệm",
+    "image": "https://i.pinimg.com/736x/f3/97/0c/f3970c8e9d6597763d5ce6dd93db6fa7.jpg",
+    "price": 149000,
+    "description": "Lưu giữ những khoảnh khắc đẹp bên người thân và bạn bè.",
+    "badge": "Tinh tế"
+  },
+  {
+    "id": "GQ010",
+    "name": "Sổ tay kỷ niệm mẫu 1",
+    "category": "personalized",
+    "categoryLabel": "Quà cá nhân hóa",
+    "image": "https://i.pinimg.com/1200x/de/00/1c/de001c674547a07c0f9be8124d427eeb.jpg",
+    "price": 79000,
+    "description": "Cuốn sổ nhỏ để ghi lại những suy nghĩ và kỷ niệm đáng nhớ.",
+    "badge": "Được chọn lọc"
+  },
+  {
+    "id": "GQ011",
+    "name": "Sổ tay kỷ niệm mẫu 2",
+    "category": "personalized",
+    "categoryLabel": "Quà cá nhân hóa",
+    "image": "https://i.pinimg.com/736x/3a/ea/1c/3aea1c940d80abb187a77c89b83be6ec.jpg",
+    "price": 89000,
+    "description": "Cuốn sổ nhỏ để ghi lại những suy nghĩ và kỷ niệm đáng nhớ.",
+    "badge": "Ý nghĩa"
+  },
+  {
+    "id": "GQ012",
+    "name": "Sổ tay kỷ niệm mẫu 3",
+    "category": "personalized",
+    "categoryLabel": "Quà cá nhân hóa",
+    "image": "https://i.pinimg.com/1200x/e8/e5/d2/e8e5d2a936854e7a4c1b430813e37951.jpg",
+    "price": 99000,
+    "description": "Cuốn sổ nhỏ để ghi lại những suy nghĩ và kỷ niệm đáng nhớ.",
+    "badge": "Tinh tế"
+  },
+  {
+    "id": "GQ013",
+    "name": "Hộp nhạc mini mẫu 1",
+    "category": "memory",
+    "categoryLabel": "Quà kỷ niệm",
+    "image": "https://i.pinimg.com/736x/1e/14/bf/1e14bfe7e6197ccfacabda3ea7a3ac6e.jpg",
+    "price": 189000,
+    "description": "Món quà nhỏ gợi nhớ những giai điệu và khoảnh khắc thân thương.",
+    "badge": "Được chọn lọc"
+  },
+  {
+    "id": "GQ014",
+    "name": "Hộp nhạc mini mẫu 2",
+    "category": "memory",
+    "categoryLabel": "Quà kỷ niệm",
+    "image": "https://i.pinimg.com/1200x/08/2a/22/082a2218ccb2580a92808a56d2fb642d.jpg",
+    "price": 199000,
+    "description": "Món quà nhỏ gợi nhớ những giai điệu và khoảnh khắc thân thương.",
+    "badge": "Ý nghĩa"
+  },
+  {
+    "id": "GQ015",
+    "name": "Nam châm tủ lạnh mẫu 1",
+    "category": "souvenir",
+    "categoryLabel": "Đồ lưu niệm",
+    "image": "https://i.pinimg.com/736x/01/66/9b/01669b421c5deaccc04bca18830ddc0a.jpg",
+    "price": 39000,
+    "description": "Món đồ lưu niệm nhỏ xinh giúp góc nhà thêm sinh động.",
+    "badge": "Được chọn lọc"
+  },
+  {
+    "id": "GQ016",
+    "name": "Nam châm tủ lạnh mẫu 2",
+    "category": "souvenir",
+    "categoryLabel": "Đồ lưu niệm",
+    "image": "https://i.pinimg.com/736x/67/10/53/671053276b5f5312df4a4c2f9962e572.jpg",
+    "price": 49000,
+    "description": "Món đồ lưu niệm nhỏ xinh giúp góc nhà thêm sinh động.",
+    "badge": "Ý nghĩa"
+  },
+  {
+    "id": "GQ017",
+    "name": "Nam châm tủ lạnh mẫu 3",
+    "category": "souvenir",
+    "categoryLabel": "Đồ lưu niệm",
+    "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-mchz61nq7k8249@resize_w900_nl.webp",
+    "price": 59000,
+    "description": "Món đồ lưu niệm nhỏ xinh giúp góc nhà thêm sinh động.",
+    "badge": "Tinh tế"
+  },
+  {
+    "id": "GQ018",
+    "name": "Nón lá trang trí mẫu 1",
+    "category": "decoration",
+    "categoryLabel": "Quà trang trí",
+    "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mqvn0bklmxhi85@resize_w900_nl.webp",
+    "price": 99000,
+    "description": "Món quà trang trí mang nét đẹp gần gũi và truyền thống.",
+    "badge": "Được chọn lọc"
+  },
+  {
+    "id": "GQ019",
+    "name": "Nón lá trang trí mẫu 2",
+    "category": "decoration",
+    "categoryLabel": "Quà trang trí",
+    "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mqvn0boku03k54.webp",
+    "price": 109000,
+    "description": "Món quà trang trí mang nét đẹp gần gũi và truyền thống.",
+    "badge": "Ý nghĩa"
+  },
+  {
+    "id": "GQ020",
+    "name": "Nón lá trang trí mẫu 3",
+    "category": "decoration",
+    "categoryLabel": "Quà trang trí",
+    "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mq4agr5ynjeze9.webp",
+    "price": 119000,
+    "description": "Món quà trang trí mang nét đẹp gần gũi và truyền thống.",
+    "badge": "Tinh tế"
+  },
+  {
+    "id": "GQ021",
+    "name": "Đĩa sứ lưu niệm mẫu 1",
+    "category": "decoration",
+    "categoryLabel": "Quà trang trí",
+    "image": "https://i.pinimg.com/1200x/ae/07/1c/ae071c08574550623b63770f6d898043.jpg",
+    "price": 159000,
+    "description": "Đĩa sứ trang trí tạo điểm nhấn tinh tế cho không gian.",
+    "badge": "Được chọn lọc"
+  },
+  {
+    "id": "GQ022",
+    "name": "Đĩa sứ lưu niệm mẫu 2",
+    "category": "decoration",
+    "categoryLabel": "Quà trang trí",
+    "image": "https://i.pinimg.com/736x/00/73/62/0073622457f3c8dcf7e7b7ac93eee4f6.jpg",
+    "price": 169000,
+    "description": "Đĩa sứ trang trí tạo điểm nhấn tinh tế cho không gian.",
+    "badge": "Ý nghĩa"
+  },
+  {
+    "id": "GQ023",
+    "name": "Đĩa sứ lưu niệm mẫu 3",
+    "category": "decoration",
+    "categoryLabel": "Quà trang trí",
+    "image": "https://i.pinimg.com/736x/bd/49/92/bd4992282706895ff2a38374fd93220f.jpg",
+    "price": 179000,
+    "description": "Đĩa sứ trang trí tạo điểm nhấn tinh tế cho không gian.",
+    "badge": "Tinh tế"
+  },
+  {
+    "id": "GQ024",
+    "name": "Quả cầu tuyết mẫu 1",
+    "category": "memory",
+    "categoryLabel": "Quà kỷ niệm",
+    "image": "https://i.pinimg.com/1200x/23/5d/4f/235d4feae1d4e27adc9e55eca22752d3.jpg",
+    "price": 159000,
+    "description": "Vật trang trí tinh tế gợi nhớ những khoảnh khắc đẹp.",
+    "badge": "Được chọn lọc"
+  },
+  {
+    "id": "GQ025",
+    "name": "Quả cầu tuyết mẫu 2",
+    "category": "memory",
+    "categoryLabel": "Quà kỷ niệm",
+    "image": "https://i.pinimg.com/736x/93/ea/36/93ea36e18a1f332f9c3545a04506a246.jpg",
+    "price": 169000,
+    "description": "Vật trang trí tinh tế gợi nhớ những khoảnh khắc đẹp.",
+    "badge": "Ý nghĩa"
+  },
+  {
+    "id": "GQ026",
+    "name": "Quả cầu tuyết mẫu 3",
+    "category": "memory",
+    "categoryLabel": "Quà kỷ niệm",
+    "image": "https://i.pinimg.com/736x/98/c1/35/98c1355f99ac2ea8f98ff3220297c480.jpg",
+    "price": 179000,
+    "description": "Vật trang trí tinh tế gợi nhớ những khoảnh khắc đẹp.",
+    "badge": "Tinh tế"
+  },
+  {
+    "id": "GQ027",
+    "name": "Quả cầu tuyết mẫu 4",
+    "category": "memory",
+    "categoryLabel": "Quà kỷ niệm",
+    "image": "https://i.pinimg.com/736x/0a/bb/01/0abb01a536ba76b20a81efa8a7cdc0b0.jpg",
+    "price": 189000,
+    "description": "Vật trang trí tinh tế gợi nhớ những khoảnh khắc đẹp.",
+    "badge": "Nổi bật"
+  },
+  {
+    "id": "GQ028",
+    "name": "Đồng hồ để bàn mẫu 1",
+    "category": "decoration",
+    "categoryLabel": "Quà trang trí",
+    "image": "https://i.pinimg.com/736x/14/23/b6/1423b65560c2f7e84b92ac36356cf847.jpg",
+    "price": 219000,
+    "description": "Món quà trang trí hữu ích cho góc học tập và làm việc.",
+    "badge": "Được chọn lọc"
+  },
+  {
+    "id": "GQ029",
+    "name": "Đồng hồ để bàn mẫu 2",
+    "category": "decoration",
+    "categoryLabel": "Quà trang trí",
+    "image": "https://i.pinimg.com/736x/53/53/66/53536625522f4a5e97814273aa52b497.jpg",
+    "price": 229000,
+    "description": "Món quà trang trí hữu ích cho góc học tập và làm việc.",
+    "badge": "Ý nghĩa"
+  },
+  {
+    "id": "GQ030",
+    "name": "Khay gốm trang trí mẫu 1",
+    "category": "decoration",
+    "categoryLabel": "Quà trang trí",
+    "image": "https://i.pinimg.com/1200x/34/87/3a/34873a6454fc67eabe50a9de702262b3.jpg",
+    "price": 139000,
+    "description": "Chiếc khay gốm nhỏ tạo điểm nhấn thanh lịch cho không gian.",
+    "badge": "Được chọn lọc"
+  },
+  {
+    "id": "GQ031",
+    "name": "Khay gốm trang trí mẫu 2",
+    "category": "decoration",
+    "categoryLabel": "Quà trang trí",
+    "image": "https://i.pinimg.com/736x/1f/a8/95/1fa89521a267e90a94445532f0359e71.jpg",
+    "price": 149000,
+    "description": "Chiếc khay gốm nhỏ tạo điểm nhấn thanh lịch cho không gian.",
+    "badge": "Ý nghĩa"
+  },
+  {
+    "id": "GQ032",
+    "name": "Vòng tay tình bạn mẫu 1",
+    "category": "personalized",
+    "categoryLabel": "Quà cá nhân hóa",
+    "image": "https://i.pinimg.com/736x/e8/41/b8/e841b8f1c14a60d7baa8a3002a7578b8.jpg",
+    "price": 69000,
+    "description": "Món quà kết nối tình bạn và những điều thân thương.",
+    "badge": "Được chọn lọc"
+  },
+  {
+    "id": "GQ033",
+    "name": "Vòng tay tình bạn mẫu 2",
+    "category": "personalized",
+    "categoryLabel": "Quà cá nhân hóa",
+    "image": "https://i.pinimg.com/736x/c7/04/bc/c704bcd081d532b94efd62e654e3fbeb.jpg",
+    "price": 79000,
+    "description": "Món quà kết nối tình bạn và những điều thân thương.",
+    "badge": "Ý nghĩa"
+  },
+  {
+    "id": "GQ034",
+    "name": "Lọ thủy tinh lời nhắn mẫu 1",
+    "category": "memory",
+    "categoryLabel": "Quà kỷ niệm",
+    "image": "https://i.pinimg.com/736x/af/be/27/afbe272bb3cf4ebca77a06518148cd97.jpg",
+    "price": 59000,
+    "description": "Gửi gắm những lời nhắn chân thành trong chiếc lọ nhỏ.",
+    "badge": "Được chọn lọc"
+  },
+  {
+    "id": "GQ035",
+    "name": "Lọ thủy tinh lời nhắn mẫu 2",
+    "category": "memory",
+    "categoryLabel": "Quà kỷ niệm",
+    "image": "https://i.pinimg.com/736x/68/1a/71/681a7192ab461736078e13b933beef2f.jpg",
+    "price": 69000,
+    "description": "Gửi gắm những lời nhắn chân thành trong chiếc lọ nhỏ.",
+    "badge": "Ý nghĩa"
+  }
+]
