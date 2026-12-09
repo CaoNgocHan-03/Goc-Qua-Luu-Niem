@@ -3,9 +3,15 @@ import { getProducts } from "./products.js";
 // Lấy các phần tử HTML
 const productGrid = document.querySelector("#product-grid");
 const productCount = document.querySelector("#product-count");
-const searchForm = document.querySelector("#search-form");
-const searchInput = document.querySelector("#search-input");
+const headerSearchForm = document.querySelector("#header-search-form");
+const headerSearchInput = document.querySelector("#header-search-input");
+
+const searchInputs = [headerSearchInput].filter(Boolean);
+const searchForms = [headerSearchForm].filter(Boolean);
+
 const priceFilter = document.querySelector("#price-filter");
+const sortProducts = document.querySelector("#sort-products");
+const resetProductFilters = document.querySelector("#reset-product-filters");
 const categoryCards = document.querySelectorAll(".category-card");
 
 const detailOverlay = document.querySelector("#detail-overlay");
@@ -38,6 +44,18 @@ let selectedProduct = null;
 let detailQuantity = 1;
 let activeCategory = "";
 let activeGiftGuide = "";
+let searchKeyword = "";
+// Dữ liệu quản lý kho và đơn hàng
+const INVENTORY_KEY = "gqln_inventory";
+const ORDERS_KEY = "gqln_orders";
+
+let inventory = JSON.parse(
+    localStorage.getItem(INVENTORY_KEY) || "{}"
+);
+
+let orders = JSON.parse(
+    localStorage.getItem(ORDERS_KEY) || "[]"
+);
 
 const giftGuideProducts = {
     birthday: [
@@ -128,7 +146,8 @@ function renderProducts(productList) {
 }
 
 
-// Tìm kiếm và lọc sản phẩm
+
+
 // Tìm kiếm và lọc sản phẩm
 function applyFilters() {
     const normalizeText = (text) => {
@@ -139,10 +158,10 @@ function applyFilters() {
             .replace(/đ/g, "d");
     };
 
-    const keyword = normalizeText(searchInput.value.trim());
+    const keyword = normalizeText(searchKeyword.trim());
     const selectedPrice = priceFilter.value;
 
-    const filteredProducts = products.filter((product) => {
+    let filteredProducts = products.filter((product) => {
         const productName = normalizeText(product.name);
         const matchesName = productName.includes(keyword);
 
@@ -158,14 +177,18 @@ function applyFilters() {
         let matchesPrice = true;
 
         if (selectedPrice === "under-100") {
-            matchesPrice = product.price < 100000;
-        } else if (selectedPrice === "100-200") {
-            matchesPrice =
-                product.price >= 100000 &&
-                product.price <= 200000;
-        } else if (selectedPrice === "over-200") {
-            matchesPrice = product.price > 200000;
-        }
+    matchesPrice = product.price < 100000;
+} else if (selectedPrice === "100-300") {
+    matchesPrice =
+        product.price >= 100000 &&
+        product.price <= 300000;
+} else if (selectedPrice === "300-500") {
+    matchesPrice =
+        product.price > 300000 &&
+        product.price <= 500000;
+} else if (selectedPrice === "over-500") {
+    matchesPrice = product.price > 500000;
+}
 
         return (
             matchesName &&
@@ -175,7 +198,21 @@ function applyFilters() {
         );
     });
 
-    renderProducts(filteredProducts);
+// Sắp xếp sản phẩm
+const selectedSort = sortProducts.value;
+
+if (selectedSort === "price-asc") {
+    filteredProducts.sort((a, b) => Number(a.price) - Number(b.price));
+} else if (selectedSort === "price-desc") {
+    filteredProducts.sort((a, b) => Number(b.price) - Number(a.price));
+} else if (selectedSort === "name-asc") {
+    filteredProducts.sort((a, b) =>
+        a.name.localeCompare(b.name, "vi")
+    );
+}
+
+renderProducts(filteredProducts);
+
 }
 
 // Chọn danh mục
@@ -203,36 +240,72 @@ categoryCards.forEach((card) => {
     });
 });
 
+function handleSearch(input) {
+    const wasEmpty = searchKeyword.trim() === "";
 
-// Tìm kiếm
-searchForm.addEventListener("submit", (event) => {
-    event.preventDefault();
+    // Lưu vị trí cuộn hiện tại
+    const currentScrollY = window.scrollY;
 
-    // Bỏ gợi ý chọn quà cũ
+    searchKeyword = input.value;
+
+    // Đồng bộ các ô tìm kiếm
+    searchInputs.forEach((item) => {
+        if (item !== input) {
+            item.value = searchKeyword;
+        }
+    });
+
+    // Bỏ trạng thái lọc danh mục và gợi ý quà
     activeGiftGuide = "";
+    activeCategory = "";
 
     document.querySelectorAll(".gift-guide-btn").forEach((button) => {
         button.classList.remove("active");
     });
 
-    // Bỏ danh mục cũ
-    activeCategory = "";
-
     document.querySelectorAll(".category-card").forEach((card) => {
         card.classList.remove("active");
     });
 
-    // Lọc sản phẩm theo từ khóa tìm kiếm
+    // Cập nhật sản phẩm
     applyFilters();
 
-    // Cuộn đến danh sách sản phẩm
-    document.querySelector("#san-pham").scrollIntoView({
-        behavior: "smooth",
-        block: "start"
+    const isEmpty = searchKeyword.trim() === "";
+
+    // Chỉ cuộn xuống khi bắt đầu tìm kiếm
+    if (wasEmpty && !isEmpty) {
+        productGrid.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    } else {
+        // Giữ nguyên vị trí khi tiếp tục nhập hoặc xóa chữ
+        window.scrollTo({
+            top: currentScrollY,
+            behavior: "instant"
+        });
+    }
+}
+
+// Tìm kiếm tự động khi nhập
+searchInputs.forEach((input) => {
+    input.addEventListener("input", () => {
+        handleSearch(input);
     });
 });
 
-searchInput.addEventListener("input", applyFilters);
+// Nhấn Enter để đến kết quả
+searchForms.forEach((form) => {
+    form.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        const input = form.querySelector('input[type="search"]');
+
+        if (input) {
+            handleSearch(input, true);
+        }
+    });
+});
 
 
 // Lọc giá và tự động cuộn đến kết quả
@@ -243,6 +316,17 @@ priceFilter.addEventListener("change", () => {
         behavior: "smooth",
         block: "start"
     });
+});
+// Sắp xếp sản phẩm
+sortProducts.addEventListener("change", () => {
+    applyFilters();
+});
+
+// Xóa bộ lọc
+resetProductFilters.addEventListener("click", () => {
+    priceFilter.value = "all";
+    sortProducts.value = "default";
+    applyFilters();
 });
 
 // Mở chi tiết sản phẩm
@@ -725,8 +809,17 @@ document.querySelector("#checkout-button").addEventListener("click", () => {
     updateCheckoutSummary();
 
     closeCart();
+
     checkoutOverlay.classList.add("active");
     checkoutOverlay.setAttribute("aria-hidden", "false");
+
+    const checkoutPanel = checkoutOverlay.querySelector(".checkout-panel");
+
+    if (checkoutPanel) {
+        checkoutPanel.scrollTop = 0;
+    }
+
+    checkoutOverlay.scrollTop = 0;
 });
 
 
@@ -767,11 +860,11 @@ function openPaymentScreen(paymentMethod) {
                 </div>
 
                 <div class="payment-hint">
-                    Thông tin tài khoản và mã QR sẽ được bổ sung khi cửa hàng kết nối cổng thanh toán.
-                </div>
+    Vui lòng kiểm tra thông tin đơn hàng và ngân hàng đã chọn.
+</div>
 
-                <p class="payment-demo-note">
-                    Chế độ thanh toán thử nghiệm · Không phát sinh giao dịch thật.
+                <p class="payment-description">
+                 Vui lòng kiểm tra thông tin đơn hàng trước khi tiếp tục.
                 </p>
             `
         },
@@ -816,12 +909,12 @@ function openPaymentScreen(paymentMethod) {
                     ? "Bạn đã chọn thanh toán qua ứng dụng MoMo."
                     : "Bạn đã chọn thanh toán bằng cách quét mã QR MoMo."
             }
-            Tính năng kết nối thanh toán sẽ được cập nhật sau.
+            
         </div>
 
-        <p class="payment-demo-note">
-            Chế độ thanh toán thử nghiệm · Không phát sinh giao dịch thật.
-        </p>
+        <p class="payment-description">
+    Vui lòng kiểm tra thông tin đơn hàng trước khi tiếp tục.
+</p>
     `
 },
 
@@ -832,10 +925,9 @@ function openPaymentScreen(paymentMethod) {
                 <div class="payment-order-info">
                     <h3>Phương thức thẻ</h3>
 
-                    <div class="card-brand-list">
-                        <div class="card-brand">ATM nội địa</div>
-                        <div class="card-brand">VISA</div>
-                        <div class="card-brand">Mastercard</div>
+                    <div class="payment-info-row">
+                    <span>Loại thẻ đã chọn</span>
+                    <strong>${escapeHTML(pendingOrder.cardType)}</strong>
                     </div>
 
                     <div class="payment-info-row">
@@ -853,8 +945,8 @@ function openPaymentScreen(paymentMethod) {
     Vui lòng tiếp tục để hoàn tất thanh toán bằng phương thức đã chọn.
 </div>
 
-                <p class="payment-demo-note">
-    Đơn hàng chưa phát sinh giao dịch thanh toán.
+                <p class="payment-description">
+    Vui lòng kiểm tra loại thẻ và thông tin đơn hàng trước khi tiếp tục.
 </p>
             `
         }
@@ -946,7 +1038,13 @@ document.querySelectorAll(".gift-guide-btn").forEach((button) => {
 document.querySelector("#show-all-products").addEventListener("click", () => {
 
     // Xóa nội dung tìm kiếm
-    searchInput.value = "";
+    searchKeyword = "";
+
+searchInputs.forEach((input) => {
+    input.value = "";
+});
+
+
 
     // Bỏ gợi ý chọn quà
     activeGiftGuide = "";
@@ -962,8 +1060,9 @@ document.querySelector("#show-all-products").addEventListener("click", () => {
         card.classList.remove("active");
     });
 
-    // Đặt lại bộ lọc giá
-    priceFilter.value = "";
+    // Đặt lại bộ lọc giá và sắp xếp
+priceFilter.value = "all";
+sortProducts.value = "default";
 
     // Hiển thị lại toàn bộ sản phẩm
     applyFilters();
@@ -1063,7 +1162,21 @@ checkoutForm.addEventListener("submit", (event) => {
 
         momoMethod = selectedMomo.value;
     }
+// Kiểm tra loại thẻ khách đã chọn
+let cardType = "";
 
+if (paymentMethod === "card") {
+    const selectedCard = paymentMethodContent.querySelector(
+        'input[name="card-type"]:checked'
+    );
+
+    if (!selectedCard) {
+        alert("Vui lòng chọn loại thẻ thanh toán.");
+        return;
+    }
+
+    cardType = selectedCard.value;
+}
     // Lưu thông tin đơn hàng tạm thời
     pendingOrder = {
         id: "GQ" + Date.now().toString().slice(-8),
@@ -1075,6 +1188,7 @@ checkoutForm.addEventListener("submit", (event) => {
         paymentMethod,
         bankName,
         momoMethod,
+        cardType,
         subtotal: currentSubtotal,
         shippingFee: currentShippingFee,
         total: currentSubtotal + currentShippingFee
@@ -1092,17 +1206,18 @@ checkoutForm.addEventListener("submit", (event) => {
 });
 
 // Hoàn tất đơn hàng
+
 function completeOrder() {
     if (!pendingOrder) return;
 
+    const order = pendingOrder;
+
     const paymentNames = {
         cod: "Thanh toán khi nhận hàng (COD)",
-        bank: "Chuyển khoản ngân hàng (mô phỏng)",
-        momo: "Ví MoMo (mô phỏng)",
-        card: "Thẻ ATM / Visa / Mastercard (mô phỏng)"
+        bank: "Chuyển khoản ngân hàng",
+        momo: "Ví điện tử MoMo",
+        card: `Thẻ ${order.cardType}`
     };
-
-    const order = pendingOrder;
 
     successDetails.innerHTML = `
         <p><strong>Mã đơn hàng:</strong> ${escapeHTML(order.id)}</p>
@@ -1114,8 +1229,8 @@ function completeOrder() {
         <p><strong>Tổng thanh toán:</strong> ${formatMoney(order.total)}</p>
         <p><strong>Phương thức:</strong> ${paymentNames[order.paymentMethod]}</p>
         ${order.paymentMethod === "bank" ? `
-    <p><strong>Ngân hàng:</strong> ${escapeHTML(order.bankName)}</p>
-` : ""}
+            <p><strong>Ngân hàng:</strong> ${escapeHTML(order.bankName)}</p>
+        ` : ""}
     `;
 
     paymentOverlay.classList.remove("active");
@@ -1162,6 +1277,52 @@ document.querySelector("#payment-close").addEventListener("click", () => {
 document.querySelector("#success-close").addEventListener("click", () => {
     successOverlay.classList.remove("active");
     successOverlay.setAttribute("aria-hidden", "true");
+});// Đóng/mở menu danh mục khi bấm
+const navDropdown = document.querySelector(".nav-dropdown");
+const navDropdownToggle = document.querySelector(".nav-dropdown-toggle");
+
+navDropdownToggle.addEventListener("click", () => {
+    const isOpen = navDropdown.classList.toggle("open");
+
+    navDropdownToggle.setAttribute(
+        "aria-expanded",
+        String(isOpen)
+    );
+});
+
+// Đóng menu sau khi chọn gợi ý
+document.querySelectorAll(".nav-dropdown-menu .gift-guide-btn")
+    .forEach((button) => {
+        button.addEventListener("click", () => {
+            navDropdown.classList.remove("open");
+            navDropdownToggle.setAttribute("aria-expanded", "false");
+        });
+    });
+
+// MO / DONG CUA SO GUI LOI NHAN
+const contactModal = document.querySelector("#contact-modal");
+const openContactModal = document.querySelector("#open-contact-modal");
+const closeContactModal = document.querySelector("#close-contact-modal");
+const closeContactOverlay = document.querySelector("#close-contact-overlay");
+
+function showContactModal() {
+    contactModal.classList.add("show");
+    contactModal.setAttribute("aria-hidden", "false");
+}
+
+function hideContactModal() {
+    contactModal.classList.remove("show");
+    contactModal.setAttribute("aria-hidden", "true");
+}
+
+openContactModal.addEventListener("click", showContactModal);
+closeContactModal.addEventListener("click", hideContactModal);
+closeContactOverlay.addEventListener("click", hideContactModal);
+
+document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+        hideContactModal();
+    }
 });
 
 
