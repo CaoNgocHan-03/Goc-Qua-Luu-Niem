@@ -16,33 +16,98 @@
 </head>
 
 <body>
-    <!-- HEADER -->
-    <header class="header">
-        <div class="header-main">
-            <a href="#trang-chu" class="brand">
-                <div class="brand-icon">
-                    <svg viewBox="0 0 64 64" aria-hidden="true">
-                        <path d="M12 27h40v29H12z"/>
-                        <path d="M32 27v29M12 37h40"/>
-                        <path d="M32 27C8 27 12 7 24 10c7 2 8 17 8 17Z"/>
-                        <path d="M32 27c24 0 20-20 8-17-7 2-8 17-8 17Z"/>
-                    </svg>
-                </div>
-                <div class="brand-text">
-                    <span class="brand-name">Góc Quà</span>
-                    <span class="brand-sub">LƯU NIỆM</span>
-                </div>
-            </a>
+    
+<!-- HEADER -->
+<header class="header">
+    <div class="header-main">
 
-            <nav class="navigation">
-                <a href="#trang-chu" class="active">Trang chủ</a>
-                <a href="#danh-muc">Danh mục quà</a>
-                <a href="#san-pham">Sản phẩm</a>
-                <a href="#gioi-thieu">Giới thiệu</a>
-                <a href="#lien-he">Liên hệ</a>
-            </nav>
+        <!-- LOGO -->
+        <a href="#trang-chu" class="brand">
+            <div class="brand-icon">
+                <svg viewBox="0 0 64 64" aria-hidden="true">
+                    <path d="M12 27h40v29H12z"/>
+                    <path d="M32 27v29M12 37h40"/>
+                    <path d="M32 27C8 27 12 7 24 10c7 2 8 17 8 17Z"/>
+                    <path d="M32 27c24 0 20-20 8-17-7 2-8 17-8 17Z"/>
+                </svg>
+            </div>
+            <div class="brand-text">
+                <span class="brand-name">Góc Quà</span>
+                <span class="brand-sub">LƯU NIỆM</span>
+            </div>
+        </a>
+
+        <!-- MENU -->
+<nav class="navigation">
+    <a href="#trang-chu" class="active">Trang chủ</a>
+
+    <!-- DANH MỤC QUÀ - MENU THẢ XUỐNG -->
+    <div class="nav-dropdown">
+        <button
+            type="button"
+            class="nav-dropdown-toggle"
+            aria-expanded="false">
+            Danh mục quà
+            <span class="dropdown-arrow">⌄</span>
+        </button>
+
+        <div class="nav-dropdown-menu">
+            <button type="button" class="gift-guide-btn" data-guide="birthday">
+                <span>Quà sinh nhật</span>
+                <span class="guide-number">01</span>
+            </button>
+
+            <button type="button" class="gift-guide-btn" data-guide="anniversary">
+                <span>Quà kỷ niệm</span>
+                <span class="guide-number">02</span>
+            </button>
+
+            <button type="button" class="gift-guide-btn" data-guide="thanks">
+                <span>Quà cảm ơn</span>
+                <span class="guide-number">03</span>
+            </button>
+
+            <button type="button" class="gift-guide-btn" data-guide="friends">
+                <span>Quà tặng bạn bè</span>
+                <span class="guide-number">04</span>
+            </button>
         </div>
-    </header>
+    </div>
+
+    <a href="#san-pham">Sản phẩm</a>
+    <a href="#gioi-thieu">Giới thiệu</a>
+    <a href="#lien-he">Liên hệ</a>
+</nav>
+
+        <!-- TÌM KIẾM -->
+<form id="header-search-form" class="header-search">
+    <input
+        type="search"
+        id="header-search-input"
+        placeholder="Tìm món quà..."
+        autocomplete="off">
+    <button type="submit" aria-label="Tìm kiếm">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="10.8" cy="10.8" r="6.5"/>
+            <path d="m16 16 4.5 4.5"/>
+        </svg>
+    </button>
+</form>
+
+        <!-- GIỎ HÀNG -->
+        <button class="cart-header" id="open-cart" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 1.9-1.5L21 8H6"/>
+                <circle cx="10" cy="20" r="1"/>
+                <circle cx="18" cy="20" r="1"/>
+            </svg>
+            <span>Giỏ hàng</span>
+            <span id="cart-count">0</span>
+        </button>
+
+    </div>
+</header>
+
 
     <!-- BANNER -->
     <section class="hero" id="trang-chu">
@@ -102,21 +167,20 @@
             và trao gửi tình cảm theo cách riêng.
         </p>
 
-        <div class="intro-quote">
-            “Trao một món quà nhỏ, gửi ngàn điều thương nhớ.”
-        </div>
+        
 
     </div>
 
 </section>
 
+<!-- ĐƯỜNG PHÂN CÁCH -->
+<hr class="section-divider">
 
-            
 <!-- DANH MỤC -->
 <section class="category-section" id="danh-muc">
     <div class="section-heading">
         <div>
-            <span class="section-eyebrow">CÂU CHUYỆN QUÀ TẶNG</span>
+            <span class="section-eyebrow">GIFTING INSPIRATION</span>
             <h2>Danh mục quà tặng</h2>
         </div>
     </div>
@@ -150,8 +214,11 @@
     </div>
 </section>
 
-            <!-- SẢN PHẨM -->
-            <section class="product-section" id="san-pham">
+<!-- ĐƯỜNG PHÂN CÁCH -->
+<hr class="section-divider">
+
+<!-- SẢN PHẨM -->
+<section class="product-section" id="san-pham">
                 <div class="section-heading">
                     <div>
                         <span class="section-eyebrow">OUR SPECIAL COLLECTION</span>
@@ -163,11 +230,50 @@
                     <span class="product-count" id="product-count">Đang tải...</span>
                 </div>
 
-                <div class="product-actions">
+                
+<div class="product-toolbar">
+
+    <div class="product-toolbar-label">
+        <span class="toolbar-icon">☷</span>
+        <span>LỌC SẢN PHẨM</span>
+    </div>
+
+    <div class="product-toolbar-controls">
+
+        <div class="filter-group">
+            <label for="price-filter">Khoảng giá</label>
+            <select id="price-filter">
+                <option value="all">Tất cả mức giá</option>
+                <option value="under-100">Dưới 100.000đ</option>
+                <option value="100-300">100.000đ – 300.000đ</option>
+                <option value="300-500">300.000đ – 500.000đ</option>
+                <option value="over-500">Trên 500.000đ</option>
+            </select>
+        </div>
+
+        <div class="filter-group">
+            <label for="sort-products">Sắp xếp</label>
+            <select id="sort-products">
+                <option value="default">Mặc định</option>
+                <option value="price-asc">Giá thấp đến cao</option>
+                <option value="price-desc">Giá cao đến thấp</option>
+                <option value="name-asc">Tên A – Z</option>
+            </select>
+        </div>
+
+        <button type="button" id="reset-product-filters">
+            Xóa lọc
+        </button>
+
+    </div>
+</div>
+
+<div class="product-actions">
     <button type="button" id="show-all-products">
         Xem tất cả sản phẩm
     </button>
 </div>
+
 
 <div class="product-grid" id="product-grid" aria-live="polite"></div>
             </section>
@@ -175,159 +281,79 @@
             
         </div>
 
-        <!-- SIDEBAR -->
-        <aside class="sidebar">
-            <div class="sidebar-box search-box">
-                <span class="sidebar-eyebrow">FIND YOUR GIFT</span>
-                <h3>Tìm kiếm quà</h3>
-                <form id="search-form">
-                    <input
-                        type="search"
-                        id="search-input"
-                        placeholder="Bạn đang tìm món quà nào?"
-                        autocomplete="off">
-                    <button type="submit">Tìm kiếm</button>
-                </form>
-            </div>
-
-            <div class="sidebar-box help-box">
- <h3>Gợi ý chọn quà</h3>
-
-<ul class="sidebar-links gift-guide-list">
-    <li>
-        <button type="button" class="gift-guide-btn" data-guide="birthday">
-            <span>Quà sinh nhật</span>
-            <span class="guide-number">01</span>
-        </button>
-    </li>
-    <li>
-        <button type="button" class="gift-guide-btn" data-guide="anniversary">
-            <span>Quà kỷ niệm</span>
-            <span class="guide-number">02</span>
-        </button>
-    </li>
-    <li>
-        <button type="button" class="gift-guide-btn" data-guide="thanks">
-            <span>Quà cảm ơn</span>
-            <span class="guide-number">03</span>
-        </button>
-    </li>
-    <li>
-        <button type="button" class="gift-guide-btn" data-guide="friends">
-            <span>Quà tặng bạn bè</span>
-            <span class="guide-number">04</span>
-        </button>
-    </li>
-</ul>
-</div>
-
-            <div class="sidebar-box">
-                <span class="sidebar-eyebrow">PRICE FILTER</span>
-                <h3>Lọc theo giá</h3>
-                <select id="price-filter" aria-label="Lọc sản phẩm theo giá">
-                    <option value="">Tất cả mức giá</option>
-                    <option value="under-100">Dưới 100.000đ</option>
-                    <option value="100-200">100.000đ - 200.000đ</option>
-                    <option value="over-200">Trên 200.000đ</option>
-                </select>
-                <p class="filter-note">
-                    Lựa chọn mức giá phù hợp với món quà bạn muốn tìm.
-                </p>
-            </div>
-
-            <div class="sidebar-note">
-                <div class="note-icon">♡</div>
-                <h3>Một món quà, nhiều điều muốn nói</h3>
-                <p>
-                    Chọn món quà phù hợp với câu chuyện của bạn.
-                    Đôi khi một lời nhắn chân thành đã đủ làm ngày đặc biệt hơn.
-                </p>
-            </div>
-
-            
-<div class="sidebar-box contact-box" id="lien-he">
-    <span class="sidebar-eyebrow">GET IN TOUCH</span>
-    <h3>Liên hệ với chúng tôi</h3>
-
-    <ul class="contact-list">
-        <li>
-            <span class="contact-icon">☎</span>
-            <span>Điện thoại: 0388941249</span>
-        </li>
-        <li>
-            <span class="contact-icon">✉</span>
-            <span>Email: tranhtranh31@gmail.com</span>
-        </li>
-        <li>
-            <span class="contact-icon">⌖</span>
-            <span>Địa chỉ: Số 256, Điện Biên Phủ, tỉnh Vĩnh Long</span>
-        </li>
-        <li>
-            <span class="contact-icon">♡</span>
-            <span>Hỗ trợ khách hàng</span>
-        </li>
-    </ul>
-
-    <p class="contact-hint">
-        Góc Quà Lưu Niệm luôn mong muốn mang đến trải nghiệm tốt nhất.
-    </p>
-</div>
-
-<div class="sidebar-box hours-box">
-    <span class="sidebar-eyebrow">OPENING HOURS</span>
-    <h3>Thời gian hoạt động</h3>
-
-    <div class="hours-content">
-        <span class="hours-icon">◷</span>
-        <div>
-            <strong>07:00 – 21:00</strong>
-            <p>Thứ Hai – Chủ Nhật</p>
-        </div>
-    </div>
-
-    <p class="contact-hint">
-        Luôn sẵn sàng phục vụ bạn mỗi ngày.
-    </p>
-</div>
-
-<div class="sidebar-box message-box">
-    <h3>Gửi lời nhắn cho chúng tôi</h3>
-    <p class="contact-hint">
-        Hãy để lại lời nhắn nếu bạn cần tư vấn hoặc hỗ trợ.
-    </p>
-
-    <form class="contact-form">
-        <label for="contact-name">Họ và tên</label>
-        <input type="text" id="contact-name"
-               placeholder="Nhập họ và tên">
-
-        <label for="contact-email">Email</label>
-        <input type="email" id="contact-email"
-               placeholder="Nhập địa chỉ email">
-
-        <label for="contact-message">Nội dung lời nhắn</label>
-        <textarea id="contact-message"
-                  rows="4"
-                  placeholder="Nhập lời nhắn của bạn"></textarea>
-
-        <button type="submit">Gửi lời nhắn</button>
-    </form>
-</div>
-
-
-        </aside>
+        
     </main>
 
-    <!-- FOOTER CỐ ĐỊNH -->
-    <footer class="footer">
-        <div class="footer-inner">
-            <div class="footer-project">
-                <strong>Đồ án Thực Tập cơ sở ngành</strong>
-                <span>Lập trình front-end cho website bán quà lưu niệm dựa trên mô hình dữ liệu Client-side và ES6 Modules</span>
-                <small>Sinh viên thực hiện: Cao Ngọc Hân - 110124052 - DA24TTB</small>
-            </div>
+  
+<!-- THÔNG TIN LIÊN HỆ -->
+<section class="compact-contact" id="lien-he">
+    <div class="compact-contact-inner">
+        <h3>Thông tin liên hệ</h3>
+
+        <div class="compact-contact-list">
+            <span>☎ Điện thoại: 0388941249</span>
+            <span>✉ Email: tranhtranh31@gmail.com</span>
+            <span>⌖ Địa chỉ: Số 256, Điện Biên Phủ, tỉnh Vĩnh Long</span>
+            <span>◷ Thời gian: 07:00 – 21:00 | Thứ Hai – Chủ Nhật</span>
         </div>
-    </footer>
+    </div>
+</section>
+
+
+<!-- NÚT LIÊN HỆ NỔI -->
+<button type="button" class="floating-contact-btn"
+        id="open-contact-modal">
+    <span>✉</span>
+    Gửi lời nhắn
+</button>
+
+<!-- CỬA SỔ GỬI LỜI NHẮN -->
+<div class="contact-modal" id="contact-modal"
+     aria-hidden="true">
+    <div class="contact-modal-overlay" id="close-contact-overlay"></div>
+
+    <div class="contact-modal-content" role="dialog"
+         aria-modal="true" aria-labelledby="contact-modal-title">
+
+        <button type="button" class="contact-modal-close"
+                id="close-contact-modal" aria-label="Đóng">
+            ×
+        </button>
+
+        <span class="contact-eyebrow">WE ARE HERE TO HELP</span>
+        <h2 id="contact-modal-title">Gửi lời nhắn cho chúng tôi</h2>
+        <p>Hãy để lại thông tin, chúng tôi rất vui được hỗ trợ bạn.</p>
+
+        <form class="contact-form" id="floating-contact-form">
+            <label for="modal-contact-name">Họ và tên</label>
+            <input type="text" id="modal-contact-name"
+                   placeholder="Nhập họ và tên" required>
+
+            <label for="modal-contact-email">Email</label>
+            <input type="email" id="modal-contact-email"
+                   placeholder="Nhập địa chỉ email" required>
+
+            <label for="modal-contact-message">Nội dung lời nhắn</label>
+            <textarea id="modal-contact-message" rows="4"
+                      placeholder="Nhập lời nhắn của bạn"
+                      required></textarea>
+
+            <button type="submit">Gửi lời nhắn</button>
+        </form>
+    </div>
+</div>
+
+<!-- FOOTER CỐ ĐỊNH -->
+<footer class="footer">
+    <div class="footer-inner">
+        <div class="footer-project">
+            <strong>Đồ án Thực Tập cơ sở ngành</strong>
+            <span>Lập trình front-end cho website bán quà lưu niệm dựa trên mô hình dữ liệu Client-side và ES6 Modules</span>
+            <small>Sinh viên thực hiện: Cao Ngọc Hân - 110124052 - DA24TTB</small>
+        </div>
+    </div>
+</footer>
+
 
     <!-- CHI TIẾT SẢN PHẨM -->
     <div class="detail-overlay" id="detail-overlay" aria-hidden="true">
@@ -358,18 +384,26 @@
 <div class="cart-overlay" id="cart-overlay" aria-hidden="true">
     <section class="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cart-title">
 
-        <button class="detail-close" id="cart-close" type="button" aria-label="Đóng">×</button>
-
+    <!-- PHẦN ĐẦU GIỎ HÀNG -->
+    <div class="cart-panel-header">
         <h2 id="cart-title">Giỏ hàng</h2>
 
-        <div id="cart-items" class="cart-items"></div>
+        <button class="detail-close" id="cart-close"
+            type="button" aria-label="Đóng">×</button>
+    </div>
+
+    <!-- DANH SÁCH SẢN PHẨM -->
+    <div id="cart-items" class="cart-items"></div>
+
+    <!-- PHẦN CUỐI GIỎ HÀNG -->
+    <div class="cart-footer">
 
         <div class="cart-total">
             <span>Tổng cộng</span>
             <strong id="cart-total">0đ</strong>
         </div>
 
-        <button class="primary-action" id="checkout-button" type="button">
+        <button class="primary-action" id="checkout-button" type="submit">
             Xác nhận đơn hàng
         </button>
 
@@ -377,7 +411,9 @@
             Vui lòng kiểm tra sản phẩm và số lượng trước khi xác nhận đơn hàng.
         </p>
 
-    </section>
+    </div>
+
+</section>
 </div>
 
 <!-- MÀN HÌNH THANH TOÁN -->
@@ -394,7 +430,7 @@
         <div id="payment-content"></div>
 
         <button class="primary-action" id="payment-confirm" type="button">
-            Xác nhận thanh toán (mô phỏng)
+            Xác nhận thanh toán 
         </button>
 
         <button class="checkout-back" id="payment-back" type="button">
@@ -525,12 +561,12 @@
     </label>
 
     <label class="payment-option">
-        <input type="radio" name="payment-method" value="card">
-        <span>
-            <strong>Thẻ ATM / Visa / Mastercard</strong>
-            <small>Thanh toán bằng thẻ (mô phỏng)</small>
-        </span>
-    </label>
+    <input type="radio" name="payment-method" value="card">
+    <span>
+        <strong>Thẻ ATM / Visa / Mastercard</strong>
+        <small>Thanh toán bằng thẻ nội địa hoặc quốc tế</small>
+    </span>
+</label>
 
 <!-- CHI TIẾT PHƯƠNG THỨC THANH TOÁN -->
 <div id="payment-method-details" class="payment-method-details" hidden>
@@ -575,9 +611,7 @@
 </div>
 
 
-<button class="cart-floating" id="open-cart" type="button">
-    Giỏ hàng <span id="cart-count">0</span>
-</button>
+
 
 <script type="module" src="js/app.js"></script>
 </body>
